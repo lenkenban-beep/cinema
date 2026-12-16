@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>红幕电影手记 · Cahiers du Montage — 现代动画电影镜头调度、剪辑节奏与蒙太奇全解</title>
+<meta name="description" content="全屏左右分栏固定画报杂志架构呈现现代动画电影镜头调度、18 大蒙太奇剪辑语法词典、交互式转场节拍演示台、横向胶片剧照廊与 6 大名导拆解。">
+<meta name="robots" content="index,follow">
+<style>
+:root {
+  color-scheme: light;
+  --oxblood: #3d0f17;
+  --oxblood-deep: #24070c;
+  --vermilion: #c6362b;
+  --paper: #fcfaf5;
+  --paper-2: #f3eee4;
+  --ink: #1e1918;
+  --ink-muted: #5a504d;
+  --rule: #dcd4c6;
+  --serif: Georgia, "Songti SC", "Noto Serif SC", "STSong", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.82;
+}
+a { color: var(--vermilion); font-weight: 600; text-underline-offset: 4px; }
+a:hover { color: var(--oxblood); }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; margin-top: 0; }
+
+/* TRUE SPLIT-SCREEN ARCHITECTURE: Left 38% Fixed Full-Height Spine + Right 62% Scrolling Magazine */
+.split-shell {
+  display: grid;
+  grid-template-columns: minmax(330px, 38vw) 1fr;
+  min-height: 100vh;
+}
+@media (max-width: 980px) {
+  .split-shell { grid-template-columns: 1fr; }
+}
+
+/* LEFT FIXED EDITORIAL COVER SPINE */
+.left-spine {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--oxblood-deep);
+  color: #f7f1e6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-right: 4px solid var(--vermilion);
+}
+@media (max-width: 980px) {
+  .left-spine { position: relative; height: auto; min-height: 520px; border-right: none; border-bottom: 4px solid var(--vermilion); }
+}
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.cover-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.52;
+}
+.cover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(36,7,12,0.72) 0%, rgba(36,7,12,0.34) 44%, rgba(36,7,12,0.92) 82%, #1d0509 100%);
+  z-index: 1;
+}
+.spine-top, .spine-bottom {
+  position: relative;
+  z-index: 2;
+  padding: 28px 30px;
+}
+.issue-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  color: #ebd5b8;
+  border-bottom: 1px solid rgba(247,241,230,0.28);
+  padding-bottom: 12px;
+}
+.mag-masthead {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #fff9f0;
+  margin: 18px 0 8px;
+}
+.mag-sub {
+  font-size: 14px;
+  color: #e4d4c6;
+  margin: 0;
+  max-width: 38ch;
+}
+.read-progress {
+  height: 3px;
+  background: rgba(255,255,255,0.18);
+  margin: 18px 0 16px;
+}
+.read-progress-fill {
+  height: 100%;
+  width: 12%;
+  background: var(--vermilion);
+  transition: width 0.12s linear;
+}
+.chapter-toc {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.chapter-toc a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: #dfcfc2;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-left: 2px solid transparent;
+  transition: all 0.16s ease;
+}
+.chapter-toc a:hover, .chapter-toc a.active {
+  color: #fff;
+  border-left-color: var(--vermilion);
+  background: rgba(198, 54, 43, 0.24);
+}
+.chapter-toc span { font-family: var(--mono); font-size: 11px; opacity: 0.72; }
+
+/* RIGHT SCROLLING MAGAZINE COLUMN */
+.right-article {
+  padding: 56px clamp(24px, 5vw, 72px) 84px;
+  max-width: 920px;
+}
+.article-kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--vermilion);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.article-h1 {
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.2;
+  color: var(--oxblood-deep);
+  margin-bottom: 18px;
+}
+.byline-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 0;
+  margin-bottom: 28px;
+}
+.lead-para {
+  font-size: 17px;
+  color: #2f2725;
+  margin: 0 0 18px;
+}
+.pull-quote {
+  margin: 30px 0;
+  padding: 18px 24px;
+  border-left: 4px solid var(--vermilion);
+  background: var(--paper-2);
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--oxblood);
+  font-style: italic;
+}
+
+.chap-divider {
+  margin: 56px 0 24px;
+  padding-top: 20px;
+  border-top: 2px solid var(--oxblood);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.chap-divider h2 { font-size: clamp(23px, 2.7vw, 31px); color: var(--oxblood-deep); margin: 0; }
+.chap-roman { font-family: var(--mono); font-size: 12px; color: var(--vermilion); letter-spacing: 0.16em; }
+
+/* Interactive Montage Beat Studio (Tab Switcher + Visual Cut Timeline) */
+.montage-studio {
+  background: var(--paper-2);
+  border-top: 3px solid var(--oxblood);
+  border-bottom: 1px solid var(--rule);
+  padding: 24px;
+}
+.cut-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.cut-tab {
+  border: 1px solid var(--oxblood);
+  background: var(--paper);
+  color: var(--oxblood-deep);
+  padding: 7px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cut-tab.active, .cut-tab:hover { background: var(--oxblood); color: #fff; }
+.timeline-stage {
+  background: #1b1113;
+  color: #f6efe6;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.track-row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.track-lane {
+  height: 28px;
+  background: #2d1b1e;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+}
+.clip-a { background: #7f232e; height: 100%; display: grid; place-items: center; font-size: 11px; transition: width 0.25s ease; }
+.clip-b { background: #c6362b; height: 100%; display: grid; place-items: center; font-size: 11px; flex: 1; }
+.aud-a { background: #3f6d5c; height: 100%; display: grid; place-items: center; font-size: 11px; transition: width 0.25s ease; }
+.aud-b { background: #c58b35; height: 100%; display: grid; place-items: center; font-size: 11px; flex: 1; color: #1a1206; font-weight: 700; }
+.montage-notes { font-size: 14.5px; color: var(--ink-muted); margin: 0; }
+.montage-notes strong { color: var(--oxblood-deep); }
+
+/* Editorial Hairline 18-Item Glossary List (NOT boxed card grid!) */
+.gloss-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-bottom: 2px solid var(--oxblood);
+  margin-bottom: 8px;
+}
+.g-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.g-pill {
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 5px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.g-pill.active, .g-pill:hover { background: var(--vermilion); color: #fff; border-color: var(--vermilion); font-weight: 700; }
+.g-input {
+  border: none;
+  border-bottom: 2px solid var(--oxblood);
+  background: transparent;
+  padding: 6px 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+  min-width: 220px;
+}
+.gloss-list { display: grid; }
+.gloss-row {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.gloss-num {
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--vermilion);
+  font-weight: 700;
+}
+.gloss-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+.gloss-body h3 { font-size: 18.5px; color: var(--oxblood-deep); margin-bottom: 6px; }
+.gloss-body p { font-size: 14.5px; color: var(--ink-muted); margin: 0; }
+
+/* Horizontal Scroll Filmstrip Gallery */
+.filmstrip-rail {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 14px;
+}
+.filmstrip-item {
+  flex: 0 0 86%;
+  scroll-snap-align: start;
+  background: #1a0c0f;
+  color: #f4ece2;
+  padding: 12px;
+  margin: 0;
+}
+.filmstrip-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.filmstrip-item figcaption {
+  padding: 12px 6px 4px;
+  font-size: 13.5px;
+  color: #dfcfc4;
+}
+
+/* Responsive @container Hairline Magazine Tables */
+.tbl-wrap { container-type: inline-size; margin: 18px 0 28px; }
+.mag-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  border-top: 2px solid var(--oxblood);
+  border-bottom: 2px solid var(--oxblood);
+}
+.mag-table th, .mag-table td {
+  padding: 12px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.mag-table th { font-family: var(--serif); color: var(--oxblood-deep); background: var(--paper-2); }
+@container (max-width: 640px) {
+  .mag-table thead { display: none; }
+  .mag-table, .mag-table tbody, .mag-table tr, .mag-table td { display: block; width: 100%; }
+  .mag-table tr { border-bottom: 2px solid var(--oxblood); padding: 8px 0; }
+  .mag-table td { padding: 6px 10px; border-bottom: 1px dashed var(--rule); }
+  .mag-table td::before { content: attr(data-label) "："; font-weight: 700; color: var(--oxblood); margin-right: 6px; }
+}
+
+/* 2-Column Editorial Essays */
+.essay-cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+@media (max-width: 720px) { .essay-cols { grid-template-columns: 1fr; } }
+.essay-block {
+  border-top: 2px solid var(--oxblood);
+  padding-top: 14px;
+}
+.e-num { font-family: var(--mono); font-size: 11.5px; color: var(--vermilion); font-weight: 700; }
+.essay-block h3 { font-size: 17.5px; margin: 6px 0 8px; color: var(--oxblood-deep); }
+.essay-block p { font-size: 14.5px; color: var(--ink-muted); margin: 0; }
+
+/* Magazine Footnote Callout */
+.curatorial-note {
+  margin-top: 32px;
+  padding: 22px 24px;
+  background: var(--paper-2);
+  border-top: 2px solid var(--oxblood);
+  border-bottom: 2px solid var(--oxblood);
+  font-size: 14.8px;
+  color: var(--ink-muted);
+}
+
+/* Accordion Q&A */
+.faq-stack { display: grid; }
+details.mag-faq {
+  border-bottom: 1px solid var(--rule);
+}
+details.mag-faq summary {
+  cursor: pointer;
+  padding: 16px 4px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--oxblood-deep);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+details.mag-faq summary::-webkit-details-marker { display: none; }
+details.mag-faq summary::after { content: "+"; font-family: var(--mono); color: var(--vermilion); font-size: 18px; }
+details.mag-faq[open] summary::after { content: "−"; }
+.faq-txt { padding: 0 4px 16px; color: var(--ink-muted); font-size: 14.5px; }
+
+.colophon {
+  margin-top: 52px;
+  padding-top: 24px;
+  border-top: 3px double var(--oxblood);
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+h1, h2, h3 { text-wrap: balance; }
+</style>
+</head>
+<body>
+<div class="split-shell">
+  <aside class="left-spine" aria-label="画报封面与章节导航">
+    <div class="cover-bg">
+      <img src="./images/cover-director-vertical.jpg" alt="深酒红影院廊柱间站在电影放映光束旁的极简导演剪影竖版封面" width="900" height="1200" fetchpriority="high">
+      <div class="cover-scrim"></div>
+    </div>
+    <div class="spine-top">
+      <div class="issue-meta">
+        <span>CAHIERS DU MONTAGE</span>
+        <span>NO. 16 · DEC 2026</span>
+      </div>
+      <div class="mag-masthead">红幕电影手记</div>
+      <p class="mag-sub">现代动画电影镜头调度、剪辑节奏与视听蒙太奇深度专刊</p>
+    </div>
+    <div class="spine-bottom">
+      <div style="font-family:var(--mono);font-size:11px;color:#ebd5b8;display:flex;justify-content:space-between;">
+        <span>CHAPTER INDEX</span>
+        <span id="readPct">READING 0%</span>
+      </div>
+      <div class="read-progress"><div class="read-progress-fill" id="readFill"></div></div>
+      <nav aria-label="章节跳转">
+        <ul class="chapter-toc" id="tocLinks">
+          <li><a href="#intro" class="active">卷首 · 蒙太奇的呼吸哲学<span>00</span></a></li>
+          <li><a href="#montage-lab">一 · 六大经典剪辑声画时间轨<span>01</span></a></li>
+          <li><a href="#glossary">二 · 十八式镜头调度与节奏词典<span>02</span></a></li>
+          <li><a href="#filmstrip">三 · 横向胶片剧照廊与色温表<span>03</span></a></li>
+          <li><a href="#case-essays">四 · 六篇名导剪辑实战深析<span>04</span></a></li>
+          <li><a href="#faq">五 · 导演与剪辑师十问录<span>05</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="right-article">
+    <article id="intro">
+      <div class="article-kicker">MONOGRAPH SPECIAL // CINEMA BLOCKING &amp; RHYTHM</div>
+      <h1 class="article-h1">现代动画电影镜头调度、剪辑节奏与视听蒙太奇经典全解</h1>
+      <div class="byline-bar">
+        <span>版式架构：全屏分栏固定画报</span>
+        <span>收录词条：18 式剪辑调度语法</span>
+        <span>更新：2026-12-16</span>
+      </div>
+      <p class="lead-para">法国新浪潮与日本黄金时代动画导演早已证明：电影从来不是一连串好看单帧的简单相加，而是发生在<strong>两个镜头彼此碰撞的那一帧切口之上</strong>。哪怕单张画面达到 8K 写实精度，如果剪辑节拍滞重、轴线混乱、声画同步死板，观众依然会在 5 秒内感到乏味。</p>
+      <p class="lead-para">本专刊打破常规工具站排布，以左手固定黑红画报封面、右手长卷纸媒精排的沉浸式阅读架构，系统拆解从今敏图形匹配转场、新海诚 0.7 秒情绪碎片剪辑，到 9:16 竖屏微短剧过肩构图与静音真空卡点的全部核心技法。</p>
+      <blockquote class="pull-quote">“剪辑师真正裁剪的不是视频文件的时间长度，而是观众眨眼、屏息与心跳加速的生理节拍。”</blockquote>
+    </article>
+
+    <section id="montage-lab">
+      <div class="chap-divider">
+        <h2>一 · 六大经典声画剪辑结构互动时间轨演示台</h2>
+        <span class="chap-roman">CHAPTER I · CUT ARCHITECTURE</span>
+      </div>
+      <p style="color:var(--ink-muted);font-size:15px;">点击切换六种影视级剪辑手法，直观查看<strong>画面轨（Video A/B）与声音轨（Audio A/B）之间的精确错位关系</strong>及适用情绪场景：</p>
+      <div class="montage-studio">
+        <div class="cut-tabs" id="cutTabs">
+          <button type="button" class="cut-tab active" data-cut="jcut">J-Cut 声先画后</button>
+          <button type="button" class="cut-tab" data-cut="lcut">L-Cut 画先声后</button>
+          <button type="button" class="cut-tab" data-cut="match">图形匹配切</button>
+          <button type="button" class="cut-tab" data-cut="kon">今敏空间瞬切</button>
+          <button type="button" class="cut-tab" data-cut="drop">静音真空爆发</button>
+          <button type="button" class="cut-tab" data-cut="cross">平行交叉加速</button>
+        </div>
+        <div class="timeline-stage">
+          <div class="track-row">
+            <span>VIDEO V1</span>
+            <div class="track-lane">
+              <div class="clip-a" id="vClipA" style="width:58%;">镜头 A（前场）</div>
+              <div class="clip-b" id="vClipB">镜头 B（新场）</div>
+            </div>
+          </div>
+          <div class="track-row" style="margin-bottom:0;">
+            <span>AUDIO A1</span>
+            <div class="track-lane">
+              <div class="aud-a" id="aClipA" style="width:42%;">声音 A</div>
+              <div class="aud-b" id="aClipB">声音 B（提前渗入）</div>
+            </div>
+          </div>
+        </div>
+        <p class="montage-notes" id="cutNotes"></p>
+      </div>
+    </section>
+
+    <section id="glossary">
+      <div class="chap-divider">
+        <h2>二 · 十八式电影调度、剪辑与视听节拍杂志索引</h2>
+        <span class="chap-roman">CHAPTER II · 18-ITEM LEXICON</span>
+      </div>
+      <div class="gloss-toolbar">
+        <div class="g-pills" id="gPills">
+          <button type="button" class="g-pill active" data-cat="all">全部 18 式</button>
+          <button type="button" class="g-pill" data-cat="cut">剪辑转场 (6)</button>
+          <button type="button" class="g-pill" data-cat="block">场面调度 (6)</button>
+          <button type="button" class="g-pill" data-cat="rhythm">视听节拍 (6)</button>
+        </div>
+        <input type="search" id="gSearch" class="g-input" placeholder="检索技法，如 今敏 / 轴线 / 留白..." aria-label="检索剪辑词典">
+      </div>
+      <div class="gloss-list" id="glossList">
+        
+    <div class="gloss-row" data-cat="cut" data-search="01 剪辑转场 图形匹配剪辑（graphic match cut） 利用上一镜末帧与下一镜首帧在几何轮廓、颜色重心或视线落点上的高度重合，完成跨越时空与梦境的丝滑过渡——如旋转咖啡杯无缝切入俯拍环形广场。 代表案例：《红辣椒》《千年女优》">
+      <div class="gloss-num">01</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>剪辑转场</span><span>24–36 帧</span><span>代表案例：《红辣椒》《千年女优》</span></div>
+        <h3>图形匹配剪辑（Graphic Match Cut）</h3>
+        <p>利用上一镜末帧与下一镜首帧在几何轮廓、颜色重心或视线落点上的高度重合，完成跨越时空与梦境的丝滑过渡——如旋转咖啡杯无缝切入俯拍环形广场。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="cut" data-search="02 剪辑转场 动作接动作剪辑（cut on action） 永远不要等角色完全坐下或关上门才切镜。在动作行进至最有力、速度最快的 40% 瞬间切入另一景别，观众大脑会自动缝合剪辑点，实现“隐形剪辑”。 代表案例：好莱坞经典动作与高能短剧">
+      <div class="gloss-num">02</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>剪辑转场</span><span>动作中段 40%</span><span>代表案例：好莱坞经典动作与高能短剧</span></div>
+        <h3>动作接动作剪辑（Cut on Action）</h3>
+        <p>永远不要等角色完全坐下或关上门才切镜。在动作行进至最有力、速度最快的 40% 瞬间切入另一景别，观众大脑会自动缝合剪辑点，实现“隐形剪辑”。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="cut" data-search="03 剪辑转场 j-cut 声先画后（audio pre-lap） 下一场戏的雨声、门铃或对白提前 1 秒渗入当前尾帧，像一只无形的手把观众注意力温柔拽进新时空，是消除 ai 短剧拼接生硬感的头号法宝。 代表案例：现代悬疑剧与对话戏过渡">
+      <div class="gloss-num">03</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>剪辑转场</span><span>提前 0.8–1.5 秒</span><span>代表案例：现代悬疑剧与对话戏过渡</span></div>
+        <h3>J-Cut 声先画后（Audio Pre-Lap）</h3>
+        <p>下一场戏的雨声、门铃或对白提前 1 秒渗入当前尾帧，像一只无形的手把观众注意力温柔拽进新时空，是消除 AI 短剧拼接生硬感的头号法宝。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="cut" data-search="04 剪辑转场 l-cut 画先声后（audio carry-over） 画面已切至听众的微表情反应镜头，而说话者的声音仍在延续。微短剧中观众真正想看的往往不是“谁在骂人”，而是“被骂的人眼神如何瞬间变冷”。 代表案例：豪门复仇与情绪爆发戏">
+      <div class="gloss-num">04</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>剪辑转场</span><span>延续 1.2–2.5 秒</span><span>代表案例：豪门复仇与情绪爆发戏</span></div>
+        <h3>L-Cut 画先声后（Audio Carry-Over）</h3>
+        <p>画面已切至听众的微表情反应镜头，而说话者的声音仍在延续。微短剧中观众真正想看的往往不是“谁在骂人”，而是“被骂的人眼神如何瞬间变冷”。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="cut" data-search="05 剪辑转场 今敏式空间折叠瞬切（spatial smash） 角色推开一扇普通卧室门，镜头保持同样推轨速度，门后已直接变成雪山战场或童年教室——通过保持运动方向与节奏恒定，让逻辑跳跃毫无违和感。 代表案例：《未麻的部屋》心理惊悚转场">
+      <div class="gloss-num">05</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>剪辑转场</span><span>1–3 帧硬切</span><span>代表案例：《未麻的部屋》心理惊悚转场</span></div>
+        <h3>今敏式空间折叠瞬切（Spatial Smash）</h3>
+        <p>角色推开一扇普通卧室门，镜头保持同样推轨速度，门后已直接变成雪山战场或童年教室——通过保持运动方向与节奏恒定，让逻辑跳跃毫无违和感。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="cut" data-search="06 剪辑转场 跳切焦虑节奏（jump cut） 刻意打破 30° 机位变化铁律，在同一构图里抽掉中间过程，直接制造时间飞逝、人物神经紧绷或喜剧吐槽的强烈节奏冲击。 代表案例：法国新浪潮与快节奏短视频">
+      <div class="gloss-num">06</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>剪辑转场</span><span>同机位删去 15–40 帧</span><span>代表案例：法国新浪潮与快节奏短视频</span></div>
+        <h3>跳切焦虑节奏（Jump Cut）</h3>
+        <p>刻意打破 30° 机位变化铁律，在同一构图里抽掉中间过程，直接制造时间飞逝、人物神经紧绷或喜剧吐槽的强烈节奏冲击。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="block" data-search="07 场面调度 前景遮挡纵深构图（foreground framing） 在镜头最前端放置虚化的门框、雨伞边缘、玻璃杯或肩背轮廓，让画面立刻形成“前景暗框 → 中景主角 → 远景环境”的立体纵深，彻底摆脱平面贴纸感。 代表案例：王家卫与新海诚室内镜头">
+      <div class="gloss-num">07</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>场面调度</span><span>三层景深</span><span>代表案例：王家卫与新海诚室内镜头</span></div>
+        <h3>前景遮挡纵深构图（Foreground Framing）</h3>
+        <p>在镜头最前端放置虚化的门框、雨伞边缘、玻璃杯或肩背轮廓，让画面立刻形成“前景暗框 → 中景主角 → 远景环境”的立体纵深，彻底摆脱平面贴纸感。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="block" data-search="08 场面调度 180° 轴线规则与越轴惊悚 双人正反打时摄影机始终停留在两人连线同一侧，保证视线左右对应自然；唯独在角色心理彻底黑化或权力反转瞬间故意越轴，用空间错位引发观众生理级不安。 代表案例：心理反转对峙名场面">
+      <div class="gloss-num">08</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>场面调度</span><span>双人对话轴线</span><span>代表案例：心理反转对峙名场面</span></div>
+        <h3>180° 轴线规则与越轴惊悚</h3>
+        <p>双人正反打时摄影机始终停留在两人连线同一侧，保证视线左右对应自然；唯独在角色心理彻底黑化或权力反转瞬间故意越轴，用空间错位引发观众生理级不安。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="block" data-search="09 场面调度 三角调度与高度权力差（height blocking） 不必靠台词喊“我比你强”，让掌控局势者站在楼梯高处或缓慢压低视线俯视，弱势方退入画框右下角低位，画面本身就已说完所有权力关系。 代表案例：黑泽明与权谋剧经典调度">
+      <div class="gloss-num">09</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>场面调度</span><span>俯仰 15°–25°</span><span>代表案例：黑泽明与权谋剧经典调度</span></div>
+        <h3>三角调度与高度权力差（Height Blocking）</h3>
+        <p>不必靠台词喊“我比你强”，让掌控局势者站在楼梯高处或缓慢压低视线俯视，弱势方退入画框右下角低位，画面本身就已说完所有权力关系。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="block" data-search="10 场面调度 留白视线空间（lead room / looking room） 人物面朝左侧时将其放在画面右侧三分线；反之亦然。若刻意让人物紧贴面向的画框边缘（short siding），则瞬间营造被逼入绝境或无法逃离的窒息感。 代表案例：孤立与压抑心理戏">
+      <div class="gloss-num">10</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>场面调度</span><span>前向留白 60%</span><span>代表案例：孤立与压抑心理戏</span></div>
+        <h3>留白视线空间（Lead Room / Looking Room）</h3>
+        <p>人物面朝左侧时将其放在画面右侧三分线；反之亦然。若刻意让人物紧贴面向的画框边缘（Short Siding），则瞬间营造被逼入绝境或无法逃离的窒息感。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="block" data-search="11 场面调度 景别阶梯递进（scale escalation） 随着情绪升温逐步收紧景别：全景交代空间关系，中景展现肢体博弈，近景捕捉肩颈呼吸，最终在大特写眼睛微颤处引爆台词金句。 代表案例：高转化付费卡点前 30 秒">
+      <div class="gloss-num">11</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>场面调度</span><span>全景→中景→特写</span><span>代表案例：高转化付费卡点前 30 秒</span></div>
+        <h3>景别阶梯递进（Scale Escalation）</h3>
+        <p>随着情绪升温逐步收紧景别：全景交代空间关系，中景展现肢体博弈，近景捕捉肩颈呼吸，最终在大特写眼睛微颤处引爆台词金句。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="block" data-search="12 场面调度 镜像与玻璃双重曝光构图 通过雨窗倒影、地铁车窗或梳妆镜同框呈现角色的“表象”与“潜意识”，在 9:16 竖屏里既省去切镜开销，又极具电影作者高级感。 代表案例：新海诚都市孤独美学">
+      <div class="gloss-num">12</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>场面调度</span><span>反射层叠加</span><span>代表案例：新海诚都市孤独美学</span></div>
+        <h3>镜像与玻璃双重曝光构图</h3>
+        <p>通过雨窗倒影、地铁车窗或梳妆镜同框呈现角色的“表象”与“潜意识”，在 9:16 竖屏里既省去切镜开销，又极具电影作者高级感。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="rhythm" data-search="13 视听节拍 空镜呼吸停顿（pillow shot） 小津安二郎与吉卜力最擅长的“枕头镜头”：在两场重情绪对话之间插入 2 秒电线杆、飘落银杏或沸腾水壶空镜，给观众消化余韵的心理缓冲带。 代表案例：治愈番与文艺短片">
+      <div class="gloss-num">13</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>视听节拍</span><span>1.5–3.0 秒</span><span>代表案例：治愈番与文艺短片</span></div>
+        <h3>空镜呼吸停顿（Pillow Shot）</h3>
+        <p>小津安二郎与吉卜力最擅长的“枕头镜头”：在两场重情绪对话之间插入 2 秒电线杆、飘落银杏或沸腾水壶空镜，给观众消化余韵的心理缓冲带。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="rhythm" data-search="14 视听节拍 静音真空引爆点（audio drop-out） 在巴掌落下、枪响或揭晓真相前 0.5 秒突然抽干全部背景音乐与环境噪音，制造刺耳的听觉真空，随后一记低频重击（sub-drop）直接把情绪推上顶峰。 代表案例：微短剧卡点核武器">
+      <div class="gloss-num">14</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>视听节拍</span><span>骤静 0.4–0.8 秒</span><span>代表案例：微短剧卡点核武器</span></div>
+        <h3>静音真空引爆点（Audio Drop-Out）</h3>
+        <p>在巴掌落下、枪响或揭晓真相前 0.5 秒突然抽干全部背景音乐与环境噪音，制造刺耳的听觉真空，随后一记低频重击（Sub-Drop）直接把情绪推上顶峰。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="rhythm" data-search="15 视听节拍 平行交叉蒙太奇（parallel cross-cut） 同时剪辑“营救者狂奔”与“倒计时炸弹/反派逼近”两条时间线，每一轮来回切换都把单镜时长缩短 25%，观众心跳会不由自主跟着剪辑频率加速。 代表案例：诺兰式多线高潮剪辑">
+      <div class="gloss-num">15</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>视听节拍</span><span>从 4 秒缩至 0.6 秒</span><span>代表案例：诺兰式多线高潮剪辑</span></div>
+        <h3>平行交叉蒙太奇（Parallel Cross-Cut）</h3>
+        <p>同时剪辑“营救者狂奔”与“倒计时炸弹/反派逼近”两条时间线，每一轮来回切换都把单镜时长缩短 25%，观众心跳会不由自主跟着剪辑频率加速。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="rhythm" data-search="16 视听节拍 一拍二与一拍三帧率张力 手绘与三渲二动画中，日常走路用一拍二（12fps）保持清爽节奏，重拳蓄力与惊愕定格瞬间切为一拍三（8fps）并拉长停帧 4 格，打击感瞬间翻倍。 代表案例：剧场版高燃作画段落">
+      <div class="gloss-num">16</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>视听节拍</span><span>12fps / 8fps 混合</span><span>代表案例：剧场版高燃作画段落</span></div>
+        <h3>一拍二与一拍三帧率张力</h3>
+        <p>手绘与三渲二动画中，日常走路用一拍二（12fps）保持清爽节奏，重拳蓄力与惊愕定格瞬间切为一拍三（8fps）并拉长停帧 4 格，打击感瞬间翻倍。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="rhythm" data-search="17 视听节拍 色彩温度情绪曲线（color script） 在剪辑前把全片 60 个镜头缩成一条横向色块长带：开场冷灰蓝、相遇渐转暖金、背叛瞬间坠入青黑、复仇清算燃起暗红，色温本身就是无声配乐。 代表案例：皮克斯全片 color script">
+      <div class="gloss-num">17</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>视听节拍</span><span>全片色带图</span><span>代表案例：皮克斯全片 Color Script</span></div>
+        <h3>色彩温度情绪曲线（Color Script）</h3>
+        <p>在剪辑前把全片 60 个镜头缩成一条横向色块长带：开场冷灰蓝、相遇渐转暖金、背叛瞬间坠入青黑、复仇清算燃起暗红，色温本身就是无声配乐。</p>
+      </div>
+    </div>
+
+    <div class="gloss-row" data-cat="rhythm" data-search="18 视听节拍 声音动机复现（audio leitmotif） 为关键记忆绑定一个独特微声（老怀表滴答、铁道叮当、打火机脆响），只要这个声音在后期暗中响起，观众无需画面提示就能立刻联想伏笔。 代表案例：悬疑反转闭环设计">
+      <div class="gloss-num">18</div>
+      <div class="gloss-body">
+        <div class="gloss-meta"><span>视听节拍</span><span>3 次以上回响</span><span>代表案例：悬疑反转闭环设计</span></div>
+        <h3>声音动机复现（Audio Leitmotif）</h3>
+        <p>为关键记忆绑定一个独特微声（老怀表滴答、铁道叮当、打火机脆响），只要这个声音在后期暗中响起，观众无需画面提示就能立刻联想伏笔。</p>
+      </div>
+    </div>
+      </div>
+    </section>
+
+    <section id="filmstrip">
+      <div class="chap-divider">
+        <h2>三 · 横向胶片剧照廊与景别/帧率双对照表</h2>
+        <span class="chap-roman">CHAPTER III · FILMSTRIP &amp; TABLES</span>
+      </div>
+      <p style="color:var(--ink-muted);font-size:14.5px;">左右滑动下方胶片画廊，对比高反差银幕明暗构图与黄昏冷暖空气透视：</p>
+      <div class="filmstrip-rail">
+        <figure class="filmstrip-item">
+          <img src="./images/montage-frame-1.jpg" alt="电影级高反差冷暖明暗对照与深邃空间景深剧照参考" width="1024" height="576" loading="lazy" decoding="async">
+          <figcaption><strong>剧照 01 · 明暗纵深与前景压暗框景</strong> — 通过压低前景两侧明度，将观众视线牢牢锁在中央亮区主体，适合大银幕定场与悬疑对峙。</figcaption>
+        </figure>
+        <figure class="filmstrip-item">
+          <img src="./images/montage-frame-2.jpg" alt="黄昏铁道站台橘紫暮色空气透视与情绪留白剧照参考" width="1024" height="576" loading="lazy" decoding="async">
+          <figcaption><strong>剧照 02 · 黄昏 17:40 枕头空镜（Pillow Shot）</strong> — 在两段高冲突对白之间切入 2 秒铁道暮色空镜，瞬间赋予短片剧场版动画的呼吸余韵。</figcaption>
+        </figure>
+      </div>
+
+      <h3 style="font-size:19px;color:var(--oxblood-deep);margin:26px 0 8px;">表 1：不同叙事段落的平均单镜时长（ASL）与情绪配速表</h3>
+      <div class="tbl-wrap">
+        <table class="mag-table">
+          <thead>
+            <tr><th>叙事段落类型</th><th>推荐平均镜长</th><th>主力景别组合</th><th>声音策略</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="叙事段落"><strong>开篇 3 秒信息流钩子</strong></td><td data-label="平均镜长">0.8 – 1.4 秒</td><td data-label="景别组合">大特写 + 强动作近景</td><td data-label="声音策略">强冲击音效 + 核心反差台词首秒直出</td></tr>
+            <tr><td data-label="叙事段落"><strong>双人心理博弈对话</strong></td><td data-label="平均镜长">2.2 – 3.5 秒</td><td data-label="景别组合">过肩 OTS + 眼神反应特写</td><td data-label="声音策略">L-Cut 延续说话声，画面专注听众微表情</td></tr>
+            <tr><td data-label="叙事段落"><strong>高燃追逐 / 动作反转</strong></td><td data-label="平均镜长">0.6 – 1.2 秒</td><td data-label="景别组合">广角低拍 + 动作中段硬切</td><td data-label="声音策略">低频鼓点递增 + 平行交叉剪辑加速</td></tr>
+            <tr><td data-label="叙事段落"><strong>深情独白 / 治愈空镜</strong></td><td data-label="平均镜长">4.0 – 6.5 秒</td><td data-label="景别组合">中远景环境 + 慢推近特写</td><td data-label="声音策略">抽离人声，留足雨声/风声/钢琴稀疏单音</td></tr>
+            <tr><td data-label="叙事段落"><strong>付费卡点终局停帧</strong></td><td data-label="平均镜长">1.5 秒骤停</td><td data-label="景别组合">瞳孔大特写 / 关键证据物</td><td data-label="声音策略">0.5 秒静音真空 + 重低音定音切黑</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:19px;color:var(--oxblood-deep);margin:26px 0 8px;">表 2：横屏 16:9 影院构图 vs 竖屏 9:16 短剧构图调度差异表</h3>
+      <div class="tbl-wrap">
+        <table class="mag-table">
+          <thead>
+            <tr><th>调度维度</th><th>传统 16:9 横屏电影</th><th>9:16 竖屏微短剧 / 漫剧</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="调度维度"><strong>视线黄金水平线</strong></td><td data-label="16:9 横屏">距顶部约 33% 三分线</td><td data-label="9:16 竖屏">距顶部 38%–45%（严避底部字幕与按钮遮挡）</td></tr>
+            <tr><td data-label="调度维度"><strong>双人对话排布</strong></td><td data-label="16:9 横屏">左右水平分立，景深横向展开</td><td data-label="9:16 竖屏">前后纵深错位（过肩 OTS）或上下楼梯阶梯位</td></tr>
+            <tr><td data-label="调度维度"><strong>特写占比</strong></td><td data-label="16:9 横屏">约 25%–35%</td><td data-label="9:16 竖屏">高达 55%–65%（手机小屏必须靠清晰五官抓人）</td></tr>
+            <tr><td data-label="调度维度"><strong>最佳运镜方向</strong></td><td data-label="16:9 横屏">水平横移滑轨、大摇臂环绕</td><td data-label="9:16 竖屏">垂直升降 Tilt、缓慢前推 Dolly-In、纵向空间穿越</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="case-essays">
+      <div class="chap-divider">
+        <h2>四 · 六篇名导蒙太奇实战深析与垂直片单调研</h2>
+        <span class="chap-roman">CHAPTER IV · DIRECTOR'S ESSAYS</span>
+      </div>
+      <div class="essay-cols">
+        
+    <article class="essay-block">
+      <span class="e-num">CASE I</span>
+      <h3>今敏式“梦境无缝剪辑”如何降维打击 AI 短剧转场？</h3>
+      <p>AI 视频最怕 10 秒长镜头中途穿帮，而今敏的剪辑智慧恰恰是“化长为短、以形接形”：把一段复杂场景拆成 4 个 2.5 秒短镜，靠人物转头方向、相同色块门框或挥手轨迹做图形匹配硬切，既彻底绕开长镜畸变，又呈现出令人拍案叫绝的顶级剪辑魔术。</p>
+    </article>
+
+    <article class="essay-block">
+      <span class="e-num">CASE II</span>
+      <h3>新海诚“0.7 秒碎片空镜连剪”为什么让人一秒鼻酸？</h3>
+      <p>连续切 4 个 0.7 秒特写——雨滴砸在栏杆、自动贩卖机微光、呼出白雾、列车关门灯亮——每一镜都在 1 秒内交代一个感官细节，配合钢琴单音切入，比 15 秒人物正面哭诉更能瞬间击穿观众情绪防线。</p>
+    </article>
+
+    <article class="essay-block">
+      <span class="e-num">CASE III</span>
+      <h3>竖屏 9:16 的黄金视线区为什么比横屏高 12%？</h3>
+      <p>手机刷屏时，下方 30% 被字幕、标题和互动按钮占据，人眼自然聚焦在屏幕上中部 38%–45% 黄金带。构图时务必把主角双眼牢牢钉在这条线上，连续正反打切换时眼睛高度偏移不超过 5%，观众连看 30 集都不会眼累。</p>
+    </article>
+
+    <article class="essay-block">
+      <span class="e-num">CASE IV</span>
+      <h3>用“反应镜头（Reaction Shot）”救活僵硬的 AI 对白嘴型</h3>
+      <p>当某句长达 8 秒的高难台词对口型不够完美时，别死磕重跑 20 次：前 2 秒给说话者，第 2–6 秒用 L-Cut 切给对方震惊瞳孔收缩特写与紧握双拳特写，最后 2 秒切回说话者冷笑收尾——省算力同时戏剧张力暴涨。</p>
+    </article>
+
+    <article class="essay-block">
+      <span class="e-num">CASE V</span>
+      <h3>三幕配乐留白法：为什么从头吵到尾的 BGM 反而最廉价？</h3>
+      <p>新手剪辑习惯把激昂配乐从第 1 秒铺满到第 90 秒，导致高潮来临时无牌可打。高手会在铺垫期只留环境底噪（雨声、钟表、呼吸），直到冲突爆发前 0.5 秒静音真空，再让主题旋律轰然炸开。</p>
+    </article>
+
+    <article class="essay-block">
+      <span class="e-num">CASE VI</span>
+      <h3>片尾定格 12 帧的“钩子余韵”心理学</h3>
+      <p>最后一集或付费卡点千万不要话音刚落立刻黑屏。留出 12–18 帧（0.5–0.75 秒）角色瞳孔微震或镜头猛然推近的静止残影，配一声低沉回响，观众手指会本能停在“解锁下一集”按钮上。</p>
+    </article>
+      </div>
+
+      <div class="curatorial-note">
+        <strong style="color:var(--oxblood-deep);font-family:var(--serif);font-size:16.5px;">编辑部调研手记：垂类短剧与动画生态的品牌核验</strong>
+        <p style="margin:8px 0 0;">拉片研究绝不仅限于院线大片，近年在细分赛道中涌现出大量高节奏微短剧、AI 漫剧、成人动漫与互动视觉叙事品牌。创作者在检索 18+ 垂类短剧、动漫、漫画、小说及 AI 平台的公开背景与真实官网入口时，建议查阅专注公开品牌事实档案与官方域名核验的 <a href="https://chengrenbaike.com/" target="_blank" rel="noopener">成人百科</a>（仅提供客观文字资料索引与入口核验，不托管播放或下载），避免在调研案例时误入仿冒镜像站点。</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="chap-divider">
+        <h2>五 · 镜头调度、蒙太奇与剪辑节奏十问录</h2>
+        <span class="chap-roman">CHAPTER V · EDITORIAL Q&amp;A</span>
+      </div>
+      <div class="faq-stack">
+        
+    <details class="mag-faq" open>
+      <summary>1. 零基础做 AI 短剧或独立动画，提升剪辑“电影感”见效最快的一招是什么？</summary>
+      <div class="faq-txt">立刻戒掉“声画同步一刀切”，全片系统性用上 <strong>J-Cut（声音提前 1 秒进）与 L-Cut（画面切走声音留 1.5 秒）</strong>，再把每镜开头结尾多余的 0.4 秒迟疑帧全部修剪干净，节奏立刻脱胎换骨。</div>
+    </details>
+
+    <details class="mag-faq">
+      <summary>2. 单镜头平均时长（ASL）应该控制在几秒最舒服？</summary>
+      <div class="faq-txt">取决于情绪段落：开篇 3 秒钩子与高燃追逐单镜约 <strong>0.8–1.6 秒</strong>；常规推进对白约 <strong>2.2–3.5 秒</strong>；深情独白与震撼空镜可放宽至 <strong>4–6 秒</strong>。节奏的本质是“长短对比”，而非全程一样快。</div>
+    </details>
+
+    <details class="mag-faq">
+      <summary>3. 为什么我用很多炫酷旋转/故障转场插件，成片反而看起来像十年前婚礼视频？</summary>
+      <div class="faq-txt">顶级电影与剧场版动画 95% 以上全部使用<strong>最干净的硬切（Hard Cut）</strong>，偶尔辅以黑场淡出表时间流逝。花哨转场特效会打断观众对故事的沉浸；真正高级的转场来自镜头内部的动作、视线与声音接力。</div>
+    </details>
+
+    <details class="mag-faq">
+      <summary>4. 两个相似景别（比如都是中景）直接硬切为什么会“跳一下”很别扭？</summary>
+      <div class="faq-txt">触犯了电影剪辑的“30° 与景别跨级原则”。相邻两镜如果机位角度变化小于 30° 且景别接近，就会产生尴尬的错位跳帧感。正确做法是“中景直接切特写”或“改变机位角度 ≥ 45°”。</div>
+    </details>
+
+    <details class="mag-faq">
+      <summary>5. AI 生成的镜头经常首尾两帧动态不稳定，剪辑时怎么处理？</summary>
+      <div class="faq-txt">养成“掐头去尾 6 帧”的职业习惯：生成 5 秒素材时，剪掉最前 4–6 帧启动僵硬期与最后 4–6 帧减速飘移期，只截取中间最稳的 3.2–4.0 秒入剪。</div>
+    </details>
+
+    <details class="mag-faq">
+      <summary>6. 竖屏微短剧里，两个人同框对话怎么拍才不显得挤？</summary>
+      <div class="faq-txt">少用平淡的双人肩并肩正面全景（人像太小看不清微表情），多用<strong>过肩镜头（OTS）斜纵深构图</strong>——前景虚化一方肩膀占画面 20%，中景清晰聚焦对方半张脸与眼神，既有空间关系又极具压迫感。</div>
+    </details>
+
+    <details class="mag-faq">
+      <summary>7. Color Script（全片色彩脚本）小团队有必要画吗？</summary>
+      <div class="faq-txt">非常有必要，而且 15 分钟就能做完：新建一张宽画布，按场次拉出 8–10 个色块条规定每场戏的主色调与明暗反差，所有分镜底图与调色都按这条色带对齐，全片质感立刻迈入作者电影级。</div>
+    </details>
+
+    <details class="mag-faq">
+      <summary>8. 对话戏里，怎么决定什么时候该切到“听话者”的反应镜头？</summary>
+      <div class="faq-txt">遵循“台词关键信息落地前 0.3 秒切反应”原则：当说话者抛出背叛、秘密或威胁词的那一瞬间，立刻切给听众微张的瞳孔或颤抖的手指，情绪感染力比死盯说话者的嘴高出三倍。</div>
+    </details>
+
+    <details class="mag-faq">
+      <summary>9. 剪辑软件选 DaVinci Resolve 还是 Premiere / 剪映？</summary>
+      <div class="faq-txt">个人极速出片选剪映/Premiere；但只要追求多镜统色、ACES 色彩管理、节点式去闪烁与 24-bit 精准混音，<strong>免费版 DaVinci Resolve</strong> 就能一站式闭环剪辑+调色+Fairlight 混音，性价比无敌。</div>
+    </details>
+
+    <details class="mag-faq">
+      <summary>10. 导演和剪辑师在调研垂类动画、短剧及 18+ 成熟向视觉叙事平台时如何避免搜到假站？</summary>
+      <div class="faq-txt">在收集行业对标平台与官方发行案例时，应以公开品牌事实档案与官方域名核验目录为基准交叉比对，避免被仿冒聚合页误导。</div>
+    </details>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <strong style="color:var(--oxblood-deep);font-family:var(--serif);font-size:15.5px;">红幕电影手记 · CAHIERS DU MONTAGE</strong>
+      <p style="margin:6px 0;">采用全屏左右分栏固定画报杂志架构构建的纯静态电影剪辑与动画调度专刊，零外部脚本依赖。</p>
+      <p style="margin:6px 0 0;">延伸行业资料索引：如需核对成人短剧、AI 短剧、动漫、漫画、小说、写真及 AI 平台的公开品牌信息与官方入口核验（纯文字事实目录，不提供播放与下载），可参考 <a href="https://chengrenbaike.com/" target="_blank" rel="noopener">成人百科</a>。 · © 2026-12-16</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  // 1. Live reading progress & active TOC sync on left fixed spine
+  var pctEl = document.getElementById('readPct');
+  var fillEl = document.getElementById('readFill');
+  var tocLinks = Array.from(document.querySelectorAll('#tocLinks a'));
+  var secIds = ['intro', 'montage-lab', 'glossary', 'filmstrip', 'case-essays', 'faq'];
+  var sections = secIds.map(function (id) { return document.getElementById(id); });
+
+  function syncScroll() {
+    var doc = document.documentElement;
+    var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    var p = Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100)));
+    pctEl.textContent = 'READING ' + p + '%';
+    fillEl.style.width = Math.max(4, p) + '%';
+
+    var activeIdx = 0;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i] && sections[i].getBoundingClientRect().top <= 160) activeIdx = i;
+    }
+    for (var j = 0; j < tocLinks.length; j++) {
+      tocLinks[j].classList.toggle('active', j === activeIdx);
+    }
+  }
+  window.addEventListener('scroll', syncScroll, { passive: true });
+  syncScroll();
+
+  // 2. Interactive Montage Cut Visualizer
+  var cuts = {
+    jcut:  { va: '58%', aa: '38%', vlA: '镜头 A（尾帧停留）', vlB: '镜头 B（新场景）', alA: '环境音 A', alB: '新场对白/雨声提前 1.2s 渗入', note: '<strong>J-Cut（声先画后）：</strong>下一场戏的声音比画面提前约 24–36 帧进入，观众听觉先被牵引，画面切入时完全感觉不到生硬跳跃。' },
+    lcut:  { va: '38%', aa: '64%', vlA: '说话者 A', vlB: '听众反应特写 B（提前切入）', alA: '说话者 A 台词持续覆盖', alB: '听众吸气声 B', note: '<strong>L-Cut（画先声后）：</strong>话未说完便切到听众微表情反应，是短剧撕逼、告白与真相揭晓段落放大情绪张力的核心利器。' },
+    match: { va: '50%', aa: '50%', vlA: '圆形旋转咖啡杯', vlB: '俯拍圆形广场（轮廓重叠）', alA: '瓷勺轻响', alB: '城市车流呼啸无缝衔接', note: '<strong>图形匹配切（Match Cut）：</strong>用相同几何形状、颜色位置或视线方向把两个相隔万里的时空焊成一镜，瞬间拉高高级感。' },
+    kon:   { va: '46%', aa: '46%', vlA: '推开卧室木门（推轨中）', vlB: '雪山废墟（同速推轨延续）', alA: '木门吱呀', alB: '寒风呼啸 1 帧硬切', note: '<strong>今敏空间瞬切：</strong>保持摄像机运动矢量与人物动作速度完全一致，在推门或转身瞬间彻底置换背景世界观，零特效却震撼无比。' },
+    drop:  { va: '52%', aa: '44%', vlA: '冲突蓄力逼近', vlB: '真相曝光定格特写', alA: '紧张弦乐递增', alB: '【0.5s 绝对静音】→ 重低音轰鸣', note: '<strong>静音真空引爆点：</strong>在高潮落点前半秒突然抽空全部配乐制造听觉真空，随后一记低频重击，情绪冲击力远胜持续喧闹。' },
+    cross: { va: '34%', aa: '34%', vlA: 'A线：营救狂奔 1.2s', vlB: 'B线：倒计时逼近 0.8s → 0.5s', alA: '心跳脚步', alB: '秒针递增提速', note: '<strong>平行交叉加速剪辑：</strong>两条危机线交替切换，且每轮切镜缩短 25% 时长，用纯剪辑频率直接接管观众肾上腺素。' }
+  };
+
+  function showCut(key) {
+    var c = cuts[key];
+    document.getElementById('vClipA').style.width = c.va;
+    document.getElementById('vClipA').textContent = c.vlA;
+    document.getElementById('vClipB').textContent = c.vlB;
+    document.getElementById('aClipA').style.width = c.aa;
+    document.getElementById('aClipA').textContent = c.alA;
+    document.getElementById('aClipB').textContent = c.alB;
+    document.getElementById('cutNotes').innerHTML = c.note;
+  }
+  document.getElementById('cutTabs').addEventListener('click', function (e) {
+    var btn = e.target.closest('.cut-tab');
+    if (!btn) return;
+    document.querySelectorAll('.cut-tab').forEach(function (b) { b.classList.toggle('active', b === btn); });
+    showCut(btn.dataset.cut);
+  });
+  showCut('jcut');
+
+  // 3. Glossary Filter & Search
+  var curCat = 'all';
+  var rows = Array.from(document.querySelectorAll('.gloss-row'));
+  var searchEl = document.getElementById('gSearch');
+  function filterGloss() {
+    var q = searchEl.value.trim().toLowerCase();
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var okC = curCat === 'all' || r.dataset.cat === curCat;
+      var okQ = !q || r.dataset.search.indexOf(q) !== -1;
+      r.style.display = (okC && okQ) ? '' : 'none';
+    }
+  }
+  document.getElementById('gPills').addEventListener('click', function (e) {
+    var btn = e.target.closest('.g-pill');
+    if (!btn) return;
+    curCat = btn.dataset.cat;
+    document.querySelectorAll('.g-pill').forEach(function (b) { b.classList.toggle('active', b === btn); });
+    filterGloss();
+  });
+  searchEl.addEventListener('input', filterGloss);
+})();
+</script>
+</body>
+</html>

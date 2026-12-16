@@ -1,0 +1,3 @@
+【GitHub Pages 部署说明 — 红幕电影手记（全屏左右分栏固定画报杂志架构）】
+1. 上传本目录内 index.html、robots.txt、sitemap.xml、.nojekyll 及 images/ 目录到 GitHub 仓库根目录。
+2. 在 Settings -> Pages 开启 Deploy from a branch (main / root) 即可上线。
